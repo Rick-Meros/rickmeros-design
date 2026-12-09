@@ -1,10 +1,20 @@
-# Photo Assets Needed
+# Photography
 
-Drop approved photography into this folder for Claude Design to integrate:
+Every photo is an existing Meros asset, resized and exported to WebP. Nothing is stock or generated. Each image ships at two widths (`name-<width>.webp`).
 
-1. `hero-portrait.jpg` — Primary editorial portrait of Rick Meros (warm, natural light, architectural or Auckland backdrop, not a stiff suit cutout).
-2. `about-candid.jpg` — Secondary candid or team/office photo for the About section.
-3. `spaces-architecture.jpg` — High-craft interior photography from Spaces (`spaces.co.nz`) for the Meros Group visual band.
-4. Podcast thumbnails are available directly via YouTube:
-   - Episode 1: `https://img.youtube.com/vi/fMHqAJRiUzc/maxresdefault.jpg`
-   - Episode 2: `https://img.youtube.com/vi/vq-2mzPmXhs/maxresdefault.jpg`
+| File | Used for | Source in the Agents workspace |
+| --- | --- | --- |
+| `hero-portrait` | Hero | `3. Outputs/3. Marketing/1. Website/Recruitment Page - Version 4/source/assets/team/rick-web.jpg` |
+| `about-candid` | About | `carpetlab` theme, `theme/raw/img/rick-meros.jpg` (Fujifilm X-T50, 13 May 2026), cropped 4:5 |
+| `team-dusk` | Full-width band above the numbers | `2. Code/meros-group-staging/dist/assets/edit-team-office.webp` (meros.co.nz `team-office-2000.webp`) |
+| `division-sales` | Sales tile | `meros-group-staging/dist/assets/office.webp` (Meros Group sales office, Pt Chevalier) |
+| `division-rentals` | Rentals tile | `meros-group-staging/dist/assets/house.webp` (a Meros-managed home) |
+| `division-services` | Services tile | `meros-group-staging/dist/assets/edit-spaces-detail.webp` (Spaces styling detail) |
+| `division-tech` | Tech tile | `3. Outputs/3. Marketing/1. Website/Work With Us Page/assets/meros-hq.jpg` (Greenlane office building) |
+| `auckland-skyline` | Band above Connect | `meros-group-staging/dist/assets/edit-skyline.webp` |
+| `episode-beyond-the-sale` | Conversations, episode 1 | YouTube thumbnail, `img.youtube.com/vi/fMHqAJRiUzc/maxresdefault.jpg` |
+| `episode-funnel-fundamentals` | Conversations, episode 2 | YouTube thumbnail, `img.youtube.com/vi/vq-2mzPmXhs/maxresdefault.jpg` |
+| `og-image.jpg` | Link preview when the site is shared | 1200 x 630 crop of the hero portrait |
+| `inter-latin.woff2` | Fallback font where Helvetica Neue is not installed (Windows, Android) | `@fontsource-variable/inter`, SIL Open Font License |
+
+To swap a photo, replace both width files under the same names and run `python3 build.py`.

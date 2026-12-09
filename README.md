@@ -5,8 +5,17 @@ Dedicated design and rebuild repository for **https://rickmeros.com**, the offic
 Live production currently serves from `Rick-Meros/rickmeros.com` (GitHub Pages, HTTPS enforced). Once the new design is approved, its built static output (`index.html`, CSS/JS, assets, `CNAME`, `llms.txt`, `robots.txt`, `sitemap.xml`) deploys straight to `Rick-Meros/rickmeros.com`.
 
 ## Files in this repo
-- `DESIGN_BRIEF.md` — Visual direction (`spaces.co.nz` architectural aesthetic), photography plan, layout goals, and non-negotiable SEO/AI/schema requirements.
-- `CONTENT.md` — Exact Rick-approved copy (word-for-word), all 4 Meros Group divisions, all 5 *Trends Property Insight Series* episodes, and all 11 verified profile URLs.
-- `schema.json` — Exact `Person` + `WebSite` + `Organization` JSON-LD entity graph (must be preserved verbatim in `<head>`).
-- `llms.txt` — Canonical AI/LLM reference file (must stay at `/llms.txt`).
-- `assets/README.md` — Photography slots to populate with Rick's real portraits and Meros/Spaces imagery.
+- `design/Main.dc.html`, `design/canvas.json`: the design itself, a copy of the Claude Design canvas ([rickmeros.com redesign](https://claude.ai/artifact/BLV6qTXmNiFj1NzrkEyVxy)). This is the source of truth for layout and copy.
+- `build.py`: turns the design into the static site. Run `python3 build.py`.
+- `site/`: the built output (`index.html`, `assets/`, `CNAME`, `llms.txt`, `robots.txt`, `sitemap.xml`). This folder is what deploys to `Rick-Meros/rickmeros.com`.
+- `assets/`: optimised photography, the self-hosted Inter fallback font and the share image. Sources are listed in `assets/README.md`.
+- `DESIGN_BRIEF.md`: visual direction (`spaces.co.nz` architectural aesthetic), photography plan, layout goals, and non-negotiable SEO/AI/schema requirements.
+- `CONTENT.md`: Rick-approved copy, all 4 Meros Group divisions, all 5 *Trends Property Insight Series* episodes, and the verified profile URLs.
+- `schema.json`: the `Person` + `WebSite` + `Organization` JSON-LD entity graph. `build.py` embeds it verbatim in `<head>`.
+- `llms.txt`: canonical AI/LLM reference file, copied to `/llms.txt`.
+
+## Changing the design
+Edit the canvas, save the updated `Main.dc.html` into `design/`, then run `python3 build.py`. A new photo needs its files in `assets/` and one line in the `IMAGES` table in `build.py`.
+
+## Status
+9 December 2026: photo-led redesign built on the `claude/photo-led-redesign` branch. Not deployed. Production still serves the previous text-only version until Rick approves this one.
