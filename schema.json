@@ -1,0 +1,88 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://rickmeros.com/#website",
+      "url": "https://rickmeros.com/",
+      "name": "Rick Meros",
+      "description": "Official site of Rick Meros, Founder and Managing Director of Meros Group Limited in Auckland, New Zealand.",
+      "inLanguage": "en-NZ",
+      "publisher": {
+        "@id": "https://rickmeros.com/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://rickmeros.com/#person",
+      "name": "Rick Meros",
+      "givenName": "Rick",
+      "familyName": "Meros",
+      "alternateName": [
+        "Rickie John Meros",
+        "Rick Mozessohn"
+      ],
+      "url": "https://rickmeros.com/",
+      "mainEntityOfPage": "https://rickmeros.com/",
+      "jobTitle": "Founder and Managing Director",
+      "description": "People are the heart of everything we do. Founder, Meros Group (Sales, Rentals, Services, Tech) and Board Member, Professionals New Zealand. Modernising NZ property.",
+      "nationality": {
+        "@type": "Country",
+        "name": "New Zealand"
+      },
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Auckland, New Zealand"
+      },
+      "worksFor": {
+        "@id": "https://meros.co.nz/#organization"
+      },
+      "founder": {
+        "@id": "https://meros.co.nz/#organization"
+      },
+      "memberOf": {
+        "@type": "Organization",
+        "name": "Professionals New Zealand",
+        "url": "https://www.professionals.co.nz/"
+      },
+      "knowsAbout": [
+        "New Zealand real estate",
+        "Property management",
+        "Vertically integrated property services",
+        "Property technology",
+        "Ethical business leadership"
+      ],
+      "sameAs": [
+        "https://meros.co.nz/",
+        "https://meros.co.nz/rick-meros/",
+        "https://www.professionals.co.nz/meros-group",
+        "https://www.wikidata.org/wiki/Q142431682",
+        "https://www.linkedin.com/in/rickmeros",
+        "https://www.instagram.com/rick.meros",
+        "https://x.com/rickmeros",
+        "https://rickmeros.substack.com",
+        "https://medium.com/@rickmeros",
+        "https://www.tiktok.com/@rick.meros",
+        "https://github.com/Rick-Meros"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://meros.co.nz/#organization",
+      "name": "Meros Group Limited",
+      "alternateName": "Meros Group",
+      "url": "https://meros.co.nz/",
+      "founder": {
+        "@id": "https://rickmeros.com/#person"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Building 1, 660-670 Great South Road",
+        "addressLocality": "Greenlane, Auckland",
+        "postalCode": "1052",
+        "addressCountry": "NZ"
+      },
+      "description": "Auckland-based vertically integrated property services holding company operating across four divisions: Sales, Rentals, Services, and Tech."
+    }
+  ]
+}
