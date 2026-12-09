@@ -27,6 +27,7 @@ The site needs real, high-craft photography integrated cleanly into the `spaces.
 ## 5. Non-Negotiable Technical / SEO / AI Requirements
 - Static HTML/CSS/JS deployable to GitHub Pages (`CNAME`: `rickmeros.com`, HTTPS enforced).
 - Embed `schema.json` verbatim inside `<script type="application/ld+json">` in `<head>`.
+- Preserve `<meta name="google-site-verification" content="g5NhWFvOrsLWWyQKL3i9KNB3ulDRi7kYMn1kgOKfsiw" />` and `<meta name="msvalidate.01" content="22CA22D13B51F5F7FF6659862913C02E" />` in `<head>` so Google Search Console and Bing Webmaster Tools ownership stay verified.
 - Preserve `/llms.txt`, `/robots.txt` (allowing `GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`), and `/sitemap.xml` at site root.
 - Preserve `rel="me"` on social profile links for bidirectional entity verification.
 - Keep Lighthouse performance in the 90s (optimised WebP/JPEG images, lazy loading below the fold, no heavy JS frameworks required).
