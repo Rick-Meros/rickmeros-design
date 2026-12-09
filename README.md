@@ -18,4 +18,4 @@ Live production currently serves from `Rick-Meros/rickmeros.com` (GitHub Pages, 
 Edit the canvas, save the updated `Main.dc.html` into `design/`, then run `python3 build.py`. A new photo needs its files in `assets/` and one line in the `IMAGES` table in `build.py`.
 
 ## Status
-9 December 2026: photo-led redesign built on the `claude/photo-led-redesign` branch. Not deployed. Production still serves the previous text-only version until Rick approves this one.
+9 December 2026: second version built on the `claude/photo-led-redesign` branch after Rick rejected the first (mixed-quality photos, oversized type). This version uses three photographs from a single shoot, the type scale measured from spaces.co.nz, and typographic lists in place of photo tiles and YouTube thumbnails. Not deployed. Production still serves the previous text-only version until Rick approves.

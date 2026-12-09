@@ -23,17 +23,14 @@ DESCRIPTION = ("Founder, Meros Group (Sales, Rentals, Services, Tech) | "
 # Design-canvas blob id -> local asset. "widths" are the responsive files in
 # assets/ (name-<w>.webp); "sizes" tells the browser how wide the slot is.
 IMAGES = {
-    "356fc431fffa9385308555abe6546505": ("hero-portrait", [800, 1400], "(min-width: 1000px) 50vw, 100vw"),
-    "522583122198141a8e9ec3a1cd446b1c": ("about-candid", [700, 1200], "(min-width: 900px) 42vw, 92vw"),
-    "1152ebdd1f2ae3543cd8070e14f8fafc": ("team-dusk", [1000, 2000], "100vw"),
-    "c89ff90a7800d191b210a05c835e56e2": ("division-sales", [800, 1400], "(min-width: 1200px) 40vw, (min-width: 620px) 80vw, 170vw"),
-    "3dc0985673d87901cf07619200145c76": ("division-rentals", [800, 1400], "(min-width: 1200px) 40vw, (min-width: 620px) 80vw, 170vw"),
-    "5457b18c37933aa63079a1f50d0751e7": ("division-services", [800, 1400], "(min-width: 1200px) 40vw, (min-width: 620px) 80vw, 170vw"),
-    "bbbd8d79db34795d282b2ab3c5282826": ("division-tech", [800, 1400], "(min-width: 1200px) 40vw, (min-width: 620px) 80vw, 170vw"),
-    "f4e346754c4e3835f54e4a13cecbd29c": ("auckland-skyline", [1000, 2000], "100vw"),
-    "41ffe8a0f42025cfa03d5d7a495d1e45": ("episode-beyond-the-sale", [640, 1280], "(min-width: 900px) 45vw, 92vw"),
-    "428101e6f6f1445298c62d1dcd1bbcb2": ("episode-funnel-fundamentals", [640, 1280], "(min-width: 900px) 45vw, 92vw"),
+    "272cdd213878587ccaea58baf1470d3d": ("hero", [1100, 2200], "(min-width: 761px) 70vw, 170vw"),
+    "90e5fa61dca29fc513e6b850c6924233": ("about", [700, 1400], "(min-width: 900px) 36vw, 92vw"),
+    "50e9809a596e26b19cbff3e59d5b97aa": ("connect", [1000, 2000], "(min-width: 900px) 60vw, 150vw"),
 }
+
+REVEAL = ("@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}"
+          "@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){"
+          ".rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 30%}}}")
 
 FONT_FACE = ('@font-face{font-family:Inter;font-style:normal;font-weight:100 900;'
              'font-display:swap;src:url(assets/inter-latin.woff2) format("woff2")}')
@@ -61,7 +58,7 @@ def build():
 
     schema = (ROOT / "schema.json").read_text(encoding="utf-8").strip()
     json.loads(schema)  # fail loudly if the entity graph is ever broken
-    hero = IMAGES["356fc431fffa9385308555abe6546505"]
+    hero = IMAGES["272cdd213878587ccaea58baf1470d3d"]
     hero_srcset = ", ".join(f"assets/{hero[0]}-{w}.webp {w}w" for w in hero[1])
 
     html = f"""<!DOCTYPE html>
@@ -87,11 +84,12 @@ def build():
 <meta name="twitter:title" content="{TITLE}">
 <meta name="twitter:description" content="{DESCRIPTION}">
 <meta name="twitter:image" content="{ORIGIN}/assets/og-image.jpg">
-<meta name="theme-color" content="#dbd0c1">
+<meta name="theme-color" content="#faf9f7">
 <link rel="preload" as="image" imagesrcset="{hero_srcset}" imagesizes="{hero[2]}" fetchpriority="high">
 <style>
 {FONT_FACE}
 {css}
+{REVEAL}
 </style>
 <script type="application/ld+json">
 {schema}
