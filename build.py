@@ -69,6 +69,8 @@ def build():
 <title>{TITLE}</title>
 <meta name="description" content="{DESCRIPTION}">
 <link rel="canonical" href="{ORIGIN}/">
+<meta name="google-site-verification" content="g5NhWFvOrsLWWyQKL3i9KNB3ulDRi7kYMn1kgOKfsiw">
+<meta name="msvalidate.01" content="22CA22D13B51F5F7FF6659862913C02E">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="{TITLE}">
 <meta property="og:description" content="{DESCRIPTION}">
