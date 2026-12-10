@@ -27,8 +27,8 @@ IMAGES = {
     "272cdd213878587ccaea58baf1470d3d": ("hero", [1100, 2200], "(min-width: 761px) 70vw, 170vw"),
     "90e5fa61dca29fc513e6b850c6924233": ("about", [700, 1400], "(min-width: 900px) 36vw, 92vw"),
     "50e9809a596e26b19cbff3e59d5b97aa": ("connect", [1000, 2000], "(min-width: 900px) 60vw, 150vw"),
-    "f0427fcd041cdb5af1edefd024e4417d": ("team-group", [900, 1800], "(min-width: 900px) 60vw, 92vw"),
-    "752bc2751a84022b180fa058b4ef235e": ("team-onehunga", [600, 1200], "(min-width: 900px) 30vw, 92vw"),
+    "7976d750b1798cd98c9693f1bbcd13a0": ("team-deck", [900, 1800], "(min-width: 900px) 60vw, 92vw"),
+    "26deaad6937768b2e49ebd53b3a8a0b2": ("interior", [600, 1200], "(min-width: 900px) 30vw, 92vw"),
     "4415a0d03ab27a87c471317b8a7f7afa": ("team-full", [1000, 2000], "(min-width: 900px) 90vw, 92vw"),
 }
 
