@@ -2,7 +2,8 @@
 """Build the static rickmeros.com site from the approved design artboard.
 
 Source of truth: design/Main.dc.html (the Claude Design artboard).
-Output: site/ (index.html, assets/, llms.txt, robots.txt, sitemap.xml, CNAME),
+Output: site/ (index.html, 404.html, assets/, favicons, site.webmanifest,
+llms.txt, robots.txt, sitemap.xml, CNAME),
 ready to copy into Rick-Meros/rickmeros.com.
 
 Usage: python3 build.py
@@ -76,17 +77,26 @@ def build():
 <meta property="og:description" content="{DESCRIPTION}">
 <meta property="og:url" content="{ORIGIN}/">
 <meta property="og:site_name" content="Rick Meros">
+<meta property="og:locale" content="en_NZ">
 <meta property="og:image" content="{ORIGIN}/assets/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Rick Meros, founder of Meros Group">
+<meta property="og:image:alt" content="Rick Meros, Founder, Meros Group">
 <meta property="profile:first_name" content="Rick">
 <meta property="profile:last_name" content="Meros">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{TITLE}">
 <meta name="twitter:description" content="{DESCRIPTION}">
 <meta name="twitter:image" content="{ORIGIN}/assets/og-image.jpg">
+<meta name="twitter:image:alt" content="Rick Meros, Founder, Meros Group">
+<meta name="twitter:site" content="@rickmeros">
+<meta name="twitter:creator" content="@rickmeros">
 <meta name="theme-color" content="#faf9f7">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preload" as="image" imagesrcset="{hero_srcset}" imagesizes="{hero[2]}" fetchpriority="high">
 <style>
 {FONT_FACE}
@@ -110,6 +120,8 @@ def build():
     for asset in sorted((ROOT / "assets").iterdir()):
         if asset.suffix in {".webp", ".jpg", ".woff2"}:
             shutil.copy2(asset, SITE / "assets" / asset.name)
+    for extra in sorted((ROOT / "static").iterdir()):  # favicons, manifest, 404 page, .nojekyll
+        shutil.copy2(extra, SITE / extra.name)
     shutil.copy2(ROOT / "llms.txt", SITE / "llms.txt")
     (SITE / "robots.txt").write_text(f"{ROBOTS}\n\nSitemap: {ORIGIN}/sitemap.xml\n", encoding="utf-8")
     (SITE / "sitemap.xml").write_text(
